@@ -1,0 +1,13 @@
+{
+  "name": "design-fundamentals",
+  "description": "Design basics for people (and agents) shipping UI without a designer: colour, type, spacing, icons, components, a squint test and a vibecoded-app checklist, plus lint rules that keep it that way.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Vasudev Menon",
+    "url": "https://github.com/vasudev-io"
+  },
+  "homepage": "https://github.com/vasudev-io/playbook/tree/main/plugins/design-fundamentals",
+  "repository": "https://github.com/vasudev-io/playbook",
+  "license": "MIT",
+  "keywords": ["design", "ui", "design-system", "typography", "color", "spacing", "lint", "ui-review", "vibecoding"]
+}

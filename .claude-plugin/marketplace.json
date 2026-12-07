@@ -24,6 +24,14 @@
       "homepage": "https://github.com/vasudev-io/playbook/tree/main/plugins/branch-audit"
     },
     {
+      "name": "design-fundamentals",
+      "description": "Design basics for building or reviewing UI without a designer: colour, type, spacing, icons, components, the squint test, a vibecoded-app checklist and starter design lint rules.",
+      "source": "./plugins/design-fundamentals",
+      "category": "design",
+      "author": { "name": "Vasudev Menon", "url": "https://github.com/vasudev-io" },
+      "homepage": "https://github.com/vasudev-io/playbook/tree/main/plugins/design-fundamentals"
+    },
+    {
       "name": "design-research-kit",
       "description": "One-command install of the full design research workflow: Lazyweb research skills + publish-research + auto-setup of your GitHub Pages site.",
       "source": "./plugins/design-research-kit",
