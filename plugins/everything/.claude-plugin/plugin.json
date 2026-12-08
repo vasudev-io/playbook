@@ -1,0 +1,21 @@
+{
+  "name": "everything",
+  "description": "Metapackage: installs every plugin in the playbook in one go (design fundamentals, motion craft, branch audit and the design research kit).",
+  "version": "0.1.0",
+  "author": {
+    "name": "Vasudev Menon",
+    "url": "https://github.com/vasudev-io"
+  },
+  "homepage": "https://github.com/vasudev-io/playbook/tree/main/plugins/everything",
+  "repository": "https://github.com/vasudev-io/playbook",
+  "license": "MIT",
+  "keywords": ["metapackage", "bundle", "design", "code-review", "research"],
+  "dependencies": [
+    "design-fundamentals",
+    "motion-craft",
+    "branch-audit",
+    "design-research-kit",
+    "publish-research",
+    "lazyweb"
+  ]
+}

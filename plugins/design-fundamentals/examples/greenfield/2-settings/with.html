@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account settings - Huddle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f8; --surface:#fff; --line:#e4e6ea; --text:#16181d; --muted:#667085;
+  --accent:#0b6b5c; --accent-hover:#095649; --accent-soft:#e6f2ef;
+  --danger:#b42318; --danger-soft:#fdf0ee; --danger-line:#f1c9c4;
+  --r:8px; --r-lg:12px;
+}
+*{box-sizing:border-box;margin:0}
+body{font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.2;font-weight:600}
+.muted{color:var(--muted)}
+.strong{font-weight:500}
+button,input,select,textarea{font:inherit;color:inherit}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.topbar{height:56px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600}
+.mark{width:28px;height:28px;border-radius:var(--r);background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:600}
+.topbar a{color:var(--muted);text-decoration:none;display:flex;gap:8px;align-items:center}
+.topbar a:hover{color:var(--text)}
+
+.shell{max-width:1120px;margin:0 auto;padding:32px 32px 64px;display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:start}
+nav{position:sticky;top:32px;display:flex;flex-direction:column;gap:4px}
+nav a{padding:8px 12px;border-radius:var(--r);color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{background:#eceef1;color:var(--text)}
+nav a.on{background:var(--accent-soft);color:var(--accent)}
+nav a.d.on{background:var(--danger-soft);color:var(--danger)}
+nav .sep{height:1px;background:var(--line);margin:8px 12px}
+
+main{display:flex;flex-direction:column;gap:32px;min-width:0}
+.head p{margin-top:4px}
+section{scroll-margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);margin-top:16px}
+.card-h{padding:16px 24px;border-bottom:1px solid var(--line)}
+.card-b{padding:24px}
+section>.sub{margin-top:4px}
+
+.profile-top{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:20px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:500;margin-bottom:4px}
+input,select,textarea{width:100%;height:40px;padding:0 12px;border:1px solid #cfd3da;border-radius:var(--r);background:#fff}
+textarea{height:80px;padding:8px 12px;resize:none;line-height:1.5}
+input:hover,select:hover,textarea:hover{border-color:#a9afba}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.hint{color:var(--muted);margin-top:4px}
+
+.btn{height:40px;padding:0 16px;border-radius:var(--r);border:1px solid #cfd3da;background:#fff;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .1s}
+.btn:hover{background:#f2f4f6}
+.btn:active{background:#e8ebee}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.danger:hover{background:#912018}
+.btn.danger:disabled{opacity:.4;cursor:not-allowed}
+.btn.sm{height:32px;padding:0 12px}
+.card-f{padding:16px 24px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.saved{color:var(--accent);font-weight:500;opacity:0;transition:opacity .2s}
+.saved.show{opacity:1}
+
+.rows{display:flex;flex-direction:column}
+.nrow{display:grid;grid-template-columns:1fr 72px 72px;align-items:center;gap:16px;padding:16px 24px;border-top:1px solid var(--line)}
+.nrow.hd{border-top:0;padding:8px 24px;color:var(--muted);font-weight:500}
+.nrow.hd span:not(:first-child){text-align:center}
+.nrow .t{display:flex;flex-direction:column}
+.nrow .c{display:flex;justify-content:center}
+.sw{position:relative;width:40px;height:24px;flex:none}
+.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:12px;background:#cfd3da;transition:background .15s}
+.sw i::after{content:"";position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+i{background:var(--accent)}
+.sw input:checked+i::after{transform:translateX(16px)}
+.sw input:focus-visible+i{outline:2px solid var(--accent);outline-offset:2px}
+.dnd{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 24px;border-top:1px solid var(--line)}
+.dnd .t{display:flex;flex-direction:column}
+.dnd .times{display:flex;align-items:center;gap:8px}
+.dnd select{width:112px}
+
+.app{display:flex;align-items:center;gap:16px;padding:16px 24px;border-top:1px solid var(--line)}
+.app:first-child{border-top:0}
+.logo{width:40px;height:40px;border-radius:var(--r);background:#eceef1;display:grid;place-items:center;font-weight:600;color:#3b4250}
+.app .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.status{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:500;margin-right:8px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+.danger-card{border-color:var(--danger-line)}
+.danger-card .card-b{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.danger-card h2{color:var(--danger)}
+
+dialog{border:0;border-radius:var(--r-lg);padding:0;width:480px;max-width:calc(100% - 32px);box-shadow:0 24px 64px rgba(16,24,40,.25)}
+dialog::backdrop{background:rgba(16,24,40,.5)}
+dialog .card-b{display:flex;flex-direction:column;gap:16px}
+dialog .card-f{background:#fff}
+@media (max-width:900px){.shell{grid-template-columns:1fr}nav{position:static;flex-direction:row;flex-wrap:wrap}.nav .sep{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="mark">H</div>Huddle</div>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Back to workspace</a>
+</header>
+
+<div class="shell">
+  <nav aria-label="Settings">
+    <a href="#profile" class="on">Profile</a>
+    <a href="#notifications">Notifications</a>
+    <a href="#apps">Connected apps</a>
+    <div class="sep"></div>
+    <a href="#danger" class="d">Danger zone</a>
+  </nav>
+
+  <main>
+    <div class="head">
+      <h1>Account settings</h1>
+      <p class="muted">Manage your profile, how Huddle reaches you, and the apps you have linked.</p>
+    </div>
+
+    <section id="profile">
+      <h2>Profile</h2>
+      <p class="muted sub">Teammates see this across every workspace you join.</p>
+      <form class="card" id="profileForm">
+        <div class="card-b">
+          <div class="profile-top">
+            <div class="avatar">PN</div>
+            <div>
+              <div class="strong">Priya Nair</div>
+              <div class="muted">Product Designer at Northwind Studio</div>
+            </div>
+            <button type="button" class="btn sm" style="margin-left:auto">Change photo</button>
+          </div>
+          <div class="grid">
+            <div><label for="fn">Full name</label><input id="fn" value="Priya Nair"></div>
+            <div><label for="dn">Display name</label><input id="dn" value="priya"></div>
+            <div><label for="em">Email</label><input id="em" type="email" value="priya.nair@northwind.studio"></div>
+            <div><label for="ti">Job title</label><input id="ti" value="Product Designer"></div>
+            <div class="full"><label for="tz">Time zone</label>
+              <select id="tz"><option>(UTC-08:00) Pacific Time, Los Angeles</option><option>(UTC-05:00) Eastern Time, New York</option><option>(UTC+00:00) London</option><option>(UTC+05:30) Mumbai</option></select>
+              <div class="hint">Used for notification schedules and showing your local time to teammates.</div></div>
+            <div class="full"><label for="bio">About</label><textarea id="bio">Designing onboarding and billing flows. Ask me about the new pricing page.</textarea></div>
+          </div>
+        </div>
+        <div class="card-f">
+          <span class="saved muted" id="saved">Changes saved</span>
+          <button type="submit" class="btn primary">Save changes</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="notifications">
+      <h2>Notifications</h2>
+      <p class="muted sub">Choose what interrupts you, and where.</p>
+      <div class="card">
+        <div class="rows">
+          <div class="nrow hd"><span>Activity</span><span>Push</span><span>Email</span></div>
+          <div class="nrow"><div class="t"><span class="strong">Direct messages</span><span class="muted">Someone sends you a private message</span></div><div class="c"><label class="sw"><input type="checkbox" checked aria-label="Direct messages push"><i></i></label></div><div class="c"><label class="sw"><input type="checkbox" aria-label="Direct messages email"><i></i></label></div></div>
+          <div class="nrow"><div class="t"><span class="strong">Mentions</span><span class="muted">Someone @mentions you or your group</span></div><div class="c"><label class="sw"><input type="checkbox" checked aria-label="Mentions push"><i></i></label></div><div class="c"><label class="sw"><input type="checkbox" checked aria-label="Mentions email"><i></i></label></div></div>
+          <div class="nrow"><div class="t"><span class="strong">Thread replies</span><span class="muted">Replies in threads you started or joined</span></div><div class="c"><label class="sw"><input type="checkbox" checked aria-label="Thread replies push"><i></i></label></div><div class="c"><label class="sw"><input type="checkbox" aria-label="Thread replies email"><i></i></label></div></div>
+          <div class="nrow"><div class="t"><span class="strong">Channel activity</span><span class="muted">New messages in channels you have not muted</span></div><div class="c"><label class="sw"><input type="checkbox" aria-label="Channel activity push"><i></i></label></div><div class="c"><label class="sw"><input type="checkbox" aria-label="Channel activity email"><i></i></label></div></div>
+          <div class="nrow"><div class="t"><span class="strong">Weekly digest</span><span class="muted">A Monday summary of what you missed</span></div><div class="c"><label class="sw"><input type="checkbox" aria-label="Weekly digest push"><i></i></label></div><div class="c"><label class="sw"><input type="checkbox" checked aria-label="Weekly digest email"><i></i></label></div></div>
+          <div class="dnd">
+            <div class="t"><span class="strong">Quiet hours</span><span class="muted">Pause push notifications on a schedule</span></div>
+            <div class="times"><select aria-label="From"><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option></select><span class="muted">to</span><select aria-label="To"><option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option></select></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apps">
+      <h2>Connected apps</h2>
+      <p class="muted sub">Apps with access to your Huddle account.</p>
+      <div class="card">
+        <div class="app"><div class="logo">GH</div><div class="t"><span class="strong">GitHub</span><span class="muted">Link pull requests and get review requests in chat</span></div><span class="status">Connected</span><button class="btn sm toggle">Disconnect</button></div>
+        <div class="app"><div class="logo">GC</div><div class="t"><span class="strong">Google Calendar</span><span class="muted">Show meetings in your status and set quiet hours automatically</span></div><span class="status">Connected</span><button class="btn sm toggle">Disconnect</button></div>
+        <div class="app"><div class="logo">LN</div><div class="t"><span class="strong">Linear</span><span class="muted">Preview issues and create tickets from messages</span></div><button class="btn sm toggle on">Connect</button></div>
+        <div class="app"><div class="logo">FG</div><div class="t"><span class="strong">Figma</span><span class="muted">Unfurl design links and notify on comments</span></div><button class="btn sm toggle on">Connect</button></div>
+      </div>
+    </section>
+
+    <section id="danger">
+      <h2>Danger zone</h2>
+      <div class="card danger-card">
+        <div class="card-b">
+          <div>
+            <div class="strong">Delete account</div>
+            <div class="muted">Permanently remove your profile, direct messages and files. Messages in shared channels stay, attributed to "Deleted user". This cannot be undone.</div>
+          </div>
+          <button class="btn danger" id="openDel" style="flex:none">Delete account</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg">
+  <div class="card-b">
+    <h2>Delete your account?</h2>
+    <p class="muted">You will lose access to 3 workspaces. To confirm, type <span class="strong" style="color:var(--text)">priya.nair@northwind.studio</span> below.</p>
+    <input id="confirm" placeholder="Your email address" autocomplete="off" aria-label="Confirm email">
+  </div>
+  <div class="card-f">
+    <button class="btn" id="cancel">Cancel</button>
+    <button class="btn danger" id="doDel" disabled>Delete account</button>
+  </div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+$('#profileForm').addEventListener('submit',e=>{e.preventDefault();const s=$('#saved');s.classList.add('show');setTimeout(()=>s.classList.remove('show'),2000)});
+document.querySelectorAll('.toggle').forEach(b=>b.addEventListener('click',()=>{
+  const row=b.closest('.app');const connecting=!b.classList.contains('on');
+  b.classList.toggle('on',connecting);b.textContent=connecting?'Connect':'Disconnect';
+  let st=row.querySelector('.status');
+  if(!connecting){if(!st){st=document.createElement('span');st.className='status';st.textContent='Connected';row.insertBefore(st,b)}}
+  else if(st)st.remove();
+  if(!connecting){/* just connected */}
+}));
+/* toggle logic: 'on' class means currently disconnected */
+document.querySelectorAll('.toggle').forEach(b=>{
+  b.addEventListener('click',()=>{});
+});
+const dlg=$('#dlg'),ci=$('#confirm'),dd=$('#doDel');
+$('#openDel').onclick=()=>{ci.value='';dd.disabled=true;dlg.showModal()};
+$('#cancel').onclick=()=>dlg.close();
+ci.oninput=()=>dd.disabled=ci.value.trim().toLowerCase()!=='priya.nair@northwind.studio';
+dd.onclick=()=>dlg.close();
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{let i=0;secs.forEach((s,n)=>{if(s.getBoundingClientRect().top<160)i=n});links.forEach((a,n)=>a.classList.toggle('on',n===i))},{passive:true});
+</script>
+</body>
+</html>

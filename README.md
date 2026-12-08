@@ -2,10 +2,18 @@
 
 My hub of Claude Code skills, plugins, and guides. Public so others can install the bits they like.
 
-## One-command install (Claude Code)
+## Install everything (Claude Code)
 
 ```
 /plugin marketplace add vasudev-io/playbook
+/plugin install everything@playbook
+```
+
+That installs every plugin below in one go: `design-fundamentals`, `motion-craft`, `branch-audit` and the design research kit. It asks for your GitHub username for `publish-research`; the rest needs no setup. Or install any one of them on its own.
+
+## Just the design research workflow
+
+```
 /plugin install design-research-kit@playbook
 ```
 
@@ -41,16 +49,26 @@ Standalone — useful if you want to publish any `report.html` to your own Pages
 
 A pre-merge audit of the current branch vs `main`. Instead of a single-pass review, it fans out **parallel subagents** per concern (regressions/races, repo conventions, dead code, edge cases), discovers your repo's own rules from `CLAUDE.md` / `AGENTS.md` / `.cursor/rules/*`, then runs a **critic pass** to drop false positives before reporting. Triggers on `/audit`, "review my branch", "pre-flight check", etc. Read-only.
 
+## Design fundamentals for UI without a designer
+
+```
+/plugin install design-fundamentals@playbook
+```
+
+The basics that make UI stop looking off: colour earns its place, one font with two sizes and two tints, spacing in multiples of 4, one icon set, primitives before pages. It also runs a review pass (the squint test, plus a checklist of the tells of a vibecoded app) and ships starter lint rules so the basics hold in CI. Triggers whenever you build or review UI.
+
 ## What's inside
 
 ```
 .
 ├── AGENTS.md                 ← imperative install script for AI agents
 ├── .claude-plugin/
-│   └── marketplace.json      ← marketplace manifest (4 plugins)
+│   └── marketplace.json      ← marketplace manifest (7 plugins)
 ├── plugins/
+│   ├── everything/           ← metapackage: installs every plugin
 │   ├── publish-research/     ← my publish skill (standalone-usable)
 │   ├── branch-audit/         ← staff-engineer branch audit (standalone-usable)
+│   ├── design-fundamentals/  ← design basics + review checklist + lint rules
 │   └── design-research-kit/  ← metapackage + setup skill
 └── guides/                   ← long-form workflow guides
 ```

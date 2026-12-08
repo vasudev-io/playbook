@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murmur: meeting notes that write themselves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --surface:#f6f6f3;
+  --text:#1b1c1a;
+  --muted:#686a64;
+  --border:#e3e3de;
+  --accent:#2d5b4e;
+  --accent-ink:#ffffff;
+  --r1:8px;
+  --r2:12px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;--s16:64px;--s24:96px;
+  --fs-body:16px;--fs-head:28px;--fs-title:52px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:var(--fs-body);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s8)}
+h1,h2,h3{line-height:1.2;font-weight:600;letter-spacing:-0.02em}
+h1{font-size:var(--fs-title)}
+h2{font-size:var(--fs-head)}
+h3{font-size:var(--fs-body)}
+.muted{color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 var(--s6);border-radius:var(--r1);font:500 var(--fs-body)/1 Inter,sans-serif;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--surface)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:#244a3f}
+
+/* nav */
+nav{border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;height:64px;gap:var(--s8)}
+.logo{display:flex;align-items:center;gap:var(--s2);font-weight:600;letter-spacing:-0.02em}
+.logo svg{width:24px;height:24px}
+nav .links{display:flex;gap:var(--s6);margin-left:var(--s8)}
+nav .links a{color:var(--muted)}
+nav .links a:hover{color:var(--text)}
+nav .spacer{flex:1}
+nav .btn{height:40px}
+
+/* hero */
+.hero{padding:var(--s16) 0 0}
+.hero .wrap{display:grid;grid-template-columns:5fr 6fr;gap:var(--s12);align-items:center}
+.hero p.lead{margin-top:var(--s6);color:var(--muted);max-width:440px}
+.hero .cta{display:flex;gap:var(--s3);margin-top:var(--s8)}
+.hero .fine{margin-top:var(--s4);color:var(--muted)}
+
+/* product mock */
+.mock{border:1px solid var(--border);border-radius:var(--r2);background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06);overflow:hidden}
+.mock-bar{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-bottom:1px solid var(--border);background:var(--surface)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border)}
+.rec{margin-left:auto;display:flex;align-items:center;gap:var(--s2);color:var(--muted)}
+.rec i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.mock-body{display:grid;grid-template-columns:1fr 1fr}
+.pane{padding:var(--s6)}
+.pane + .pane{border-left:1px solid var(--border)}
+.label{color:var(--muted);font-weight:500;margin-bottom:var(--s3)}
+.line{margin-bottom:var(--s3)}
+.line b{font-weight:600}
+.sum li{list-style:none;display:flex;gap:var(--s3);margin-bottom:var(--s3)}
+.sum li svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--accent)}
+
+/* sections */
+section{padding:var(--s24) 0 0}
+.head{max-width:560px;margin-bottom:var(--s12)}
+.head p{margin-top:var(--s3);color:var(--muted)}
+
+/* features */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s6)}
+.feat{padding:var(--s6);border:1px solid var(--border);border-radius:var(--r2)}
+.feat svg,.step svg{width:24px;height:24px;color:var(--accent);margin-bottom:var(--s4)}
+.feat p{margin-top:var(--s2);color:var(--muted)}
+
+/* how */
+.how{margin-top:var(--s24);padding:var(--s24) 0;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.how section{padding:0}
+.step .n{color:var(--accent);font-weight:600;margin-bottom:var(--s3)}
+.step p{margin-top:var(--s2);color:var(--muted)}
+.step{padding-top:var(--s6);border-top:2px solid var(--text)}
+
+/* testimonials */
+.quote{padding:var(--s6);border:1px solid var(--border);border-radius:var(--r2);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s6)}
+.who{display:flex;align-items:center;gap:var(--s3)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;font-weight:600}
+.who span{display:block}
+
+/* cta */
+.final{padding-bottom:var(--s24)}
+.box{background:var(--accent);color:var(--accent-ink);border-radius:var(--r2);padding:var(--s16);display:grid;grid-template-columns:1fr 1fr;gap:var(--s12);align-items:center}
+.box p{margin-top:var(--s3);opacity:.8}
+form{display:flex;gap:var(--s2)}
+input{flex:1;min-width:0;height:44px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid transparent;font:var(--fs-body) Inter,sans-serif;color:var(--text)}
+.box .btn{background:var(--text);border-color:var(--text);color:#fff}
+.box .btn:hover{background:#000}
+.box small{display:block;margin-top:var(--s3);font-size:var(--fs-body);opacity:.8}
+#ok{display:none;margin-top:var(--s3)}
+
+footer{border-top:1px solid var(--border);padding:var(--s8) 0}
+footer .wrap{display:flex;gap:var(--s6);color:var(--muted)}
+footer .sp{flex:1}
+
+@media (max-width:860px){
+  .hero .wrap,.box{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  h1{font-size:40px}
+  nav .links{display:none}
+  .mock-body{grid-template-columns:1fr}
+  .pane+.pane{border-left:0;border-top:1px solid var(--border)}
+  .box{padding:var(--s8)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2d5b4e" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>
+      Murmur
+    </a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#customers">Customers</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div class="spacer"></div>
+    <a href="#start" class="btn">Log in</a>
+    <a href="#start" class="btn primary">Start free</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Stay in the conversation. Murmur takes the notes.</h1>
+      <p class="lead">Murmur joins your calls, records them, and sends a summary with decisions and action items before you have closed the tab.</p>
+      <div class="cta">
+        <a href="#start" class="btn primary">Start free</a>
+        <a href="#how" class="btn">See how it works</a>
+      </div>
+      <p class="fine">Free for 10 meetings a month. No card needed.</p>
+    </div>
+
+    <div class="mock" aria-label="Murmur meeting view">
+      <div class="mock-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span style="margin-left:var(--s2);font-weight:500">Q3 roadmap review</span>
+        <span class="rec"><i></i>38 min</span>
+      </div>
+      <div class="mock-body">
+        <div class="pane">
+          <div class="label">Transcript</div>
+          <p class="line"><b>Priya</b> <span class="muted">We should ship the export fix before the pricing change.</span></p>
+          <p class="line"><b>Marcus</b> <span class="muted">Agreed. Can Dana confirm the QA window by Thursday?</span></p>
+          <p class="line"><b>Dana</b> <span class="muted">Thursday works. I will send the checklist today.</span></p>
+        </div>
+        <div class="pane">
+          <div class="label">Summary</div>
+          <ul class="sum">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Export fix ships before the pricing change</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Dana confirms the QA window by Thursday</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Dana sends the QA checklist today</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head">
+      <h2>Everything from the call, none of the typing</h2>
+      <p>Murmur works with Zoom, Google Meet and Microsoft Teams, and in the room from your phone.</p>
+    </div>
+    <div class="grid3">
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        <h3>Accurate transcripts</h3>
+        <p>Speaker labels and 40 languages. Technical terms and names you add stay spelled the way you spell them.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
+        <h3>Summaries you can forward</h3>
+        <p>Key points, decisions and open questions in under a minute. Pick a template for stand-ups, sales calls or interviews.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+        <h3>Action items with owners</h3>
+        <p>Every commitment is pulled out with a name and a date, then sent to Linear, Asana or Jira.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <h3>Search every meeting</h3>
+        <p>Ask "what did we agree on pricing in March?" and get the answer with a link to the moment it was said.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <h3>Private by default</h3>
+        <p>Encrypted in transit and at rest. Audio is deleted after transcription unless you choose to keep it.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6"/></svg>
+        <h3>Shared workspaces</h3>
+        <p>Give a team one library of notes, with permissions that follow your calendar invites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="how" id="how">
+  <section>
+    <div class="wrap">
+      <div class="head" style="margin-bottom:var(--s12)">
+        <h2>Set it up once. It runs on every meeting.</h2>
+      </div>
+      <div class="grid3">
+        <div class="step">
+          <div class="n">1. Connect your calendar</div>
+          <h3>Murmur sees your upcoming calls</h3>
+          <p>Link Google or Outlook in about a minute. You choose which meetings it joins.</p>
+        </div>
+        <div class="step">
+          <div class="n">2. Join as usual</div>
+          <h3>A notetaker joins, and everyone is told</h3>
+          <p>Participants see a Murmur bot and a consent notice. Nobody has to install anything.</p>
+        </div>
+        <div class="step">
+          <div class="n">3. Get the notes</div>
+          <h3>A summary lands in your inbox</h3>
+          <p>Usually within two minutes of the call ending, with action items already sent to your task tool.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section id="customers">
+  <div class="wrap">
+    <div class="head">
+      <h2>Used by teams who live in meetings</h2>
+    </div>
+    <div class="grid3">
+      <figure class="quote">
+        <blockquote>"I used to lose the first ten minutes of every Monday writing up Friday. Now I read the summary on the train and walk in ready."</blockquote>
+        <figcaption class="who"><div class="av">PN</div><div><span style="font-weight:500">Priya Nair</span><span class="muted">Product lead, Fieldnote</span></div></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>"Our customer calls finally have a record. When a deal stalls I search for the objection and hear exactly how it was raised."</blockquote>
+        <figcaption class="who"><div class="av">MO</div><div><span style="font-weight:500">Marcus Oyelaran</span><span class="muted">Head of sales, Larkspur Logistics</span></div></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>"The action items alone paid for it. Fewer follow-up emails, and nobody asks 'who was doing that?' anymore."</blockquote>
+        <figcaption class="who"><div class="av">DW</div><div><span style="font-weight:500">Dana Whitfield</span><span class="muted">Operations manager, Harbor &amp; Pine</span></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="start">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <h2>Your next meeting could write itself up</h2>
+        <p>Start free. Murmur joins your next call in two minutes.</p>
+      </div>
+      <div>
+        <form id="f">
+          <input type="email" required placeholder="you@company.com" aria-label="Work email">
+          <button class="btn" type="submit">Start free</button>
+        </form>
+        <p id="ok">Thanks. Check your inbox for a sign-in link.</p>
+        <small>10 meetings a month free. Cancel any time.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="pricing">
+  <div class="wrap">
+    <span>Murmur, Inc.</span>
+    <span class="sp"></span>
+    <a href="#">Pricing</a><a href="#">Security</a><a href="#">Privacy</a><a href="#">Contact</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  this.style.display='none';
+  document.getElementById('ok').style.display='block';
+});
+</script>
+</body>
+</html>
