@@ -32,6 +32,37 @@ It triggers on its own when you build or review UI. You can also ask:
 5. **Makes it stick.** Starter lint rules (ESLint, Tailwind, Stylelint, Flutter) in `references/lint-rules.md`.
 6. **Defaults.** When nobody said, it follows the system, picks the safe middle, and tells you what it chose.
 
+## Does it help?
+
+Same brief, same model (Sonnet), fresh context, once without the skill and once
+with it: *the home dashboard for Tally, a habit tracker, at 1280×800*.
+
+| without | with |
+| --- | --- |
+| ![without the skill](examples/tally-without.png) | ![with the skill](examples/tally-with.png) |
+
+| | without | with |
+| --- | --- | --- |
+| hex colours in the CSS | 20 | 12, all behind tokens |
+| accent colours | 2 (green + orange) | 1 |
+| typefaces | 2 (Fraunces + Inter) | 1 |
+| corner radii | 5 (6, 8, 10, 14, 99) | 2 (8, 12) |
+| spacing values off the 4px scale | 7 (2, 5, 6, 9, 10, 14, 18) | 0 |
+| emoji used as icons | 7 🔥 | 0 |
+
+Honest read: without the skill the page is already decent and has more
+personality. What the skill buys is a system. One accent, tokens for colour,
+space and radius, no emoji icons, nothing off the scale. That is the part that
+holds up once a second screen, a second person or a second agent touches the
+code.
+
+It also showed two gaps, now fixed in the skill: the run with the skill still
+used five font sizes, and it reviewed its code without rendering it (the page
+ran 5px past the viewport). The review pass now says to render it, look at it,
+and count sizes, accents and radii against a budget.
+
+Both pages are in [`examples/tally/`](examples/tally/).
+
 ## License
 
 MIT

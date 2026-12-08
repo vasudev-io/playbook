@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally - Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f5f2; --surface:#ffffff; --line:#e4e4df;
+  --text:#1c1f1d; --muted:#5d645f;
+  --accent:#1f7a55; --accent-hover:#186446; --accent-soft:#e3f1ea;
+  --r-sm:8px; --r-lg:12px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:400 15px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+.app{max-width:1200px;margin:0 auto;padding:var(--s6) var(--s8) var(--s8)}
+header{display:flex;align-items:center;justify-content:space-between;height:40px;margin-bottom:var(--s8)}
+.brand{font-weight:600;font-size:18px;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:var(--s6);color:var(--muted)}
+nav a{color:inherit;text-decoration:none;padding:var(--s1) 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--text)}
+nav a[aria-current]{color:var(--text);font-weight:500;border-color:var(--accent)}
+.user{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:13px}
+.title{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:var(--s6)}
+h1{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.date{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:var(--s6);align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:var(--s4) var(--s6);border-bottom:1px solid var(--line)}
+h2{font-size:16px;line-height:1.2;font-weight:600}
+.muted{color:var(--muted)}
+ul{list-style:none;padding:0}
+.habit{display:flex;align-items:center;gap:var(--s4);padding:var(--s3) var(--s6);border-bottom:1px solid var(--line)}
+.habit .name{flex:1}
+.habit .name b{font-weight:500;display:block}
+.habit .name small{color:var(--muted);font-size:15px}
+.check{width:28px;height:28px;border-radius:var(--r-sm);border:2px solid #b9bfba;background:var(--surface);cursor:pointer;display:grid;place-items:center;padding:0;flex:none;transition:background .1s,border-color .1s}
+.check:hover{border-color:var(--accent)}
+.check:active{transform:scale(.94)}
+.check:focus-visible,input:focus-visible,button.primary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.habit.done .check{background:var(--accent);border-color:var(--accent)}
+.habit.done .check svg{opacity:1}
+.habit.done .name b{color:var(--muted);text-decoration:line-through;text-decoration-color:#b9bfba}
+.streak{text-align:right;min-width:88px}
+.streak b{font-weight:600;font-size:16px}
+.streak span{display:block;color:var(--muted);font-size:15px;line-height:1.2}
+.habit.done .streak b{color:var(--accent)}
+.add{display:flex;gap:var(--s3);padding:var(--s4) var(--s6)}
+input{flex:1;height:40px;border:1px solid #c9cec9;border-radius:var(--r-sm);padding:0 var(--s3);font:inherit;color:var(--text);background:var(--surface)}
+input::placeholder{color:#6f7671}
+select{height:40px;border:1px solid #c9cec9;border-radius:var(--r-sm);padding:0 var(--s3);font:inherit;background:var(--surface);color:var(--text)}
+button.primary{height:40px;padding:0 var(--s4);border:0;border-radius:var(--r-sm);background:var(--accent);color:#fff;font:500 15px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:var(--s2)}
+button.primary:hover{background:var(--accent-hover)}
+button.primary:active{transform:translateY(1px)}
+button.primary svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round}
+.side{display:flex;flex-direction:column;gap:var(--s6)}
+.week{padding:var(--s4) var(--s6) var(--s6)}
+.big{display:flex;align-items:baseline;gap:var(--s2);margin:var(--s4) 0 var(--s1)}
+.big b{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.bars{display:flex;gap:var(--s2);align-items:flex-end;height:104px;margin-top:var(--s6)}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:var(--s2);height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;border-radius:var(--r-sm) var(--r-sm) 4px 4px;background:var(--accent);min-height:4px;transition:height .2s}
+.bar.future i{background:var(--line)}
+.bar.today i{background:var(--accent)}
+.bar span{font-size:13px;color:var(--muted);line-height:1}
+.bar.today span{color:var(--text);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.stats div{padding:var(--s4) var(--s6)}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:16px;font-weight:600}
+.stats span{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">Tally<span>.</span></div>
+    <nav aria-label="Main">
+      <a href="#" aria-current="page">Today</a><a href="#">Habits</a><a href="#">Insights</a><a href="#">Settings</a>
+    </nav>
+    <div class="user" aria-label="Maya Okafor">MO</div>
+  </header>
+
+  <div class="title">
+    <h1>Good morning, Maya</h1>
+    <div class="date">Tuesday, December 8</div>
+  </div>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="today-h">
+      <div class="panel-head">
+        <h2 id="today-h">Today's habits</h2>
+        <span class="muted" id="count"></span>
+      </div>
+      <ul id="list"></ul>
+      <form class="add" id="form">
+        <input id="newName" type="text" placeholder="New habit, e.g. Stretch for 10 minutes" aria-label="New habit name" required>
+        <select id="newTime" aria-label="Time of day"><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+        <button class="primary" type="submit"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Add habit</button>
+      </form>
+    </section>
+
+    <aside class="side">
+      <section class="panel" aria-labelledby="week-h">
+        <div class="week">
+          <h2 id="week-h">This week</h2>
+          <div class="big"><b id="pct"></b><span class="muted">of check-ins done</span></div>
+          <div class="muted" id="weekNote"></div>
+          <div class="bars" id="bars" role="img" aria-label="Habits completed per day this week"></div>
+        </div>
+        <div class="stats">
+          <div><b id="best">21 days</b><span>Longest streak</span></div>
+          <div><b>86%</b><span>Last week</span></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+const habits = [
+  {n:'Drink 2 liters of water', t:'Morning', s:12, d:true},
+  {n:'Read 20 pages', t:'Evening', s:21, d:false},
+  {n:'Walk 8,000 steps', t:'Afternoon', s:5, d:false},
+  {n:'Journal for 5 minutes', t:'Morning', s:9, d:true},
+  {n:'Practice Spanish', t:'Afternoon', s:3, d:false},
+  {n:'Take vitamins', t:'Morning', s:34, d:true},
+  {n:'No screens after 10 pm', t:'Evening', s:2, d:false}
+];
+const days = ['M','T','W','T','F','S','S'];
+const monDone = 6;
+const $ = id => document.getElementById(id);
+const check = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
+function render(){
+  const list = $('list'); list.innerHTML = '';
+  habits.forEach((h,i)=>{
+    const days = h.s + (h.d?1:0);
+    const li = document.createElement('li');
+    li.className = 'habit' + (h.d?' done':'');
+    li.innerHTML = `<button class="check" role="checkbox" aria-checked="${h.d}" aria-label="Mark ${h.n} done">${check}</button>
+      <div class="name"><b>${h.n}</b><small>${h.t}</small></div>
+      <div class="streak"><b>${days}</b><span>day streak</span></div>`;
+    li.querySelector('button').onclick = ()=>{h.d=!h.d;render()};
+    list.appendChild(li);
+  });
+  const done = habits.filter(h=>h.d).length, total = habits.length;
+  $('count').textContent = `${done} of ${total} done`;
+  const week = monDone + done, possible = total*2;
+  const pct = Math.round(week/(total*2)*100);
+  $('pct').textContent = pct + '%';
+  $('weekNote').textContent = `${week} of ${possible} so far, 2 of 7 days in`;
+  const vals = [monDone, done, 0,0,0,0,0];
+  $('bars').innerHTML = vals.map((v,i)=>`<div class="bar ${i>1?'future':''} ${i==1?'today':''}"><i style="height:${Math.max(4,Math.round(v/total*80))}px"></i><span>${days[i]}</span></div>`).join('');
+  $('best').textContent = Math.max(...habits.map(h=>h.s+(h.d?1:0))) + ' days';
+}
+$('form').onsubmit = e=>{
+  e.preventDefault();
+  const v = $('newName').value.trim(); if(!v) return;
+  habits.push({n:v,t:$('newTime').value,s:0,d:false});
+  $('newName').value=''; render();
+};
+render();
+</script>
+</body>
+</html>

@@ -78,6 +78,13 @@ Only invent a value when the system has none, and say that you did.
 
 Run this on any UI you build or are asked to review.
 
+### Look at it, then count
+- Render it at the target viewport and look at a screenshot. Reading the code
+  alone misses overflow, crowding and dead space.
+- Count what you used: font sizes (2, or 3 with a page title), accent colours
+  (1), radii (1 or 2), spacing values off the scale (0). Over budget means
+  consolidate, not justify.
+
 ### The squint test
 Blur the screen (or squint). You should still be able to tell:
 1. what the screen is for,
@@ -91,6 +98,7 @@ shout, colour or size is overused.
 Each of these is a tell. Fix every one you find:
 - Purple-to-blue gradients, glows and glassmorphism with no reason to be there.
 - Emoji used as icons, or an icon on every heading.
+- A second accent colour that only exists to make badges pop.
 - Every element in its own card; cards inside cards.
 - Five font sizes and three greys on one screen.
 - Random spacing (13px, 18px, 22px) instead of a scale.
