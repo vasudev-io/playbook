@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices · Ledgerly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7f6; --surface:#fff; --border:#e5e5e1; --hover:#f4f4f2;
+  --text:#1a1a19; --muted:#6a6a65;
+  --accent:#2457d6; --accent-soft:#eaf0fd;
+  --green:#1a7f4b; --amber-dot:#d99100; --amber:#8a5a00; --red:#b42318;
+  --r:8px; --r-sm:4px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:400 14px/1.5 Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);display:flex;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sm{font-size:12px}
+.muted{color:var(--muted)}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* sidebar */
+aside{width:232px;flex:none;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:var(--s4) var(--s3)}
+.brand{display:flex;align-items:center;gap:var(--s2);padding:var(--s2);margin-bottom:var(--s6);font-weight:600}
+.mark{width:24px;height:24px;border-radius:var(--r-sm);background:var(--accent);display:grid;place-items:center;color:#fff}
+.mark svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav{display:flex;flex-direction:column;gap:var(--s1)}
+nav a{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s3);border-radius:var(--r);color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{background:var(--hover);color:var(--text)}
+nav a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+.me{margin-top:auto;display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s2);border-top:1px solid var(--border)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--hover);border:1px solid var(--border);display:grid;place-items:center;font-size:12px;font-weight:600}
+.me b{display:block;font-weight:500;line-height:1.3}
+
+/* main */
+main{flex:1;min-width:0;padding:var(--s6) var(--s8) var(--s4);display:flex;flex-direction:column;height:100vh}
+header{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);height:32px;padding:0 var(--s3);border-radius:var(--r);border:1px solid var(--border);background:var(--surface);font-weight:500}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#1c47b3}
+.btn.danger{color:var(--red)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+.stats{display:flex;gap:var(--s8);padding:var(--s4) 0 var(--s4);}
+.stat{min-width:0}
+.stat .v{font-size:22px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat .l{color:var(--muted)}
+.stat+.stat{padding-left:var(--s8);border-left:1px solid var(--border)}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
+.toolbar{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-bottom:1px solid var(--border);height:56px;flex:none}
+.tabs{display:flex;gap:var(--s1)}
+.tab{height:32px;padding:0 var(--s3);border:0;background:none;border-radius:var(--r);color:var(--muted);font-weight:500;display:flex;align-items:center;gap:var(--s2)}
+.tab:hover{background:var(--hover);color:var(--text)}
+.tab[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+.tab .n{font-size:12px;font-variant-numeric:tabular-nums;opacity:.85}
+.sp{flex:1}
+.search{position:relative;width:256px}
+.search svg{position:absolute;left:var(--s3);top:8px;color:var(--muted)}
+.field{height:32px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);padding:0 var(--s3)}
+.search .field{width:100%;padding-left:36px}
+.field::placeholder{color:var(--muted)}
+select.field{padding-right:var(--s2)}
+
+.bulk{display:none;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4);border-bottom:1px solid var(--border);background:var(--accent-soft);height:56px;flex:none}
+.bulk b{font-weight:600;margin-right:var(--s2);color:var(--accent)}
+.bulk .btn{background:var(--surface)}
+.bulk.on{display:flex}
+.toolbar.off{display:none}
+
+.tw{flex:1;overflow:auto;min-height:0}
+table{width:100%;border-collapse:collapse}
+th,td{padding:0 var(--s4);height:44px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--border)}
+th{position:sticky;top:0;background:var(--surface);z-index:1;height:40px;font-size:12px;font-weight:500;color:var(--muted)}
+th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s1)}
+th button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+th button:hover{color:var(--text)}
+th .ar{opacity:0;transition:opacity .1s}
+th[aria-sort] button{color:var(--text)}
+th[aria-sort] .ar{opacity:1}
+th[aria-sort=ascending] .ar{transform:rotate(180deg)}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.num{font-weight:500}
+th.num button{flex-direction:row-reverse}
+tbody tr:hover td{background:var(--hover)}
+tbody tr.sel td{background:var(--accent-soft)}
+td.chk,th.chk{width:48px;padding-right:0}
+input[type=checkbox]{appearance:none;width:16px;height:16px;border:1.5px solid #b9b9b3;border-radius:var(--r-sm);background:var(--surface);display:block;cursor:pointer;position:relative}
+input[type=checkbox]:checked,input[type=checkbox]:indeterminate{background:var(--accent);border-color:var(--accent)}
+input[type=checkbox]:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+input[type=checkbox]:indeterminate::after{content:"";position:absolute;left:3px;top:6px;width:7px;height:2px;background:#fff}
+a.inv{color:var(--text);font-weight:500;text-decoration:none}
+a.inv:hover{color:var(--accent);text-decoration:underline}
+.client{display:block;line-height:1.3}
+.status{display:inline-flex;align-items:center;gap:var(--s2);font-weight:500}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st-paid{color:var(--green)} .st-pending{color:var(--amber)} .st-pending::before{background:var(--amber-dot)}
+.st-overdue{color:var(--red)} .st-draft{color:var(--muted)}
+.st-draft::before{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.late{color:var(--red);font-size:12px;margin-left:var(--s2)}
+.act{width:48px;text-align:right}
+.kebab{all:unset;cursor:pointer;width:28px;height:28px;display:inline-grid;place-items:center;border-radius:var(--r);color:var(--muted)}
+.kebab:hover{background:var(--border);color:var(--text)}
+.kebab:focus-visible{outline:2px solid var(--accent)}
+
+.empty{display:none;padding:var(--s8) var(--s4);text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--text);font-weight:600;margin-bottom:var(--s1)}
+.empty .btn{margin-top:var(--s4)}
+
+footer.pg{display:flex;align-items:center;justify-content:space-between;padding:var(--s2) var(--s4);height:48px;flex:none;border-top:1px solid var(--border)}
+.pages{display:flex;gap:var(--s1);align-items:center}
+.pb{min-width:32px;height:32px;padding:0 var(--s2);border:0;background:none;border-radius:var(--r);font-weight:500;color:var(--muted);display:inline-grid;place-items:center}
+.pb:hover:not(:disabled){background:var(--hover);color:var(--text)}
+.pb[aria-current]{background:var(--accent-soft);color:var(--accent)}
+.pb:disabled{opacity:.4;cursor:not-allowed}
+.pb svg{width:16px;height:16px}
+.rows{display:flex;align-items:center;gap:var(--s2);color:var(--muted)}
+
+.toast{position:fixed;bottom:var(--s6);left:50%;transform:translate(-50%,16px);background:var(--text);color:#fff;padding:var(--s3) var(--s4);border-radius:var(--r);opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><span class="mark"><svg viewBox="0 0 16 16"><path d="M4 3v10h8"/></svg></span>Ledgerly</div>
+  <nav aria-label="Primary">
+    <a href="#"><svg class="i" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Overview</a>
+    <a href="#" aria-current="page"><svg class="i" viewBox="0 0 16 16"><path d="M3.5 1.5h9v13l-2-1.5-2.5 1.5-2.5-1.5-2 1.5z"/><path d="M6 5.5h4M6 8.5h4"/></svg>Invoices</a>
+    <a href="#"><svg class="i" viewBox="0 0 16 16"><circle cx="6" cy="5" r="2.5"/><path d="M1.5 13.5c.4-2.4 2.2-3.8 4.5-3.8s4.1 1.4 4.5 3.8M11 3a2.5 2.5 0 0 1 0 4.8M12.5 10c1.2.6 2 1.8 2.2 3.5"/></svg>Clients</a>
+    <a href="#"><svg class="i" viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M1.5 6.5h13"/></svg>Payments</a>
+    <a href="#"><svg class="i" viewBox="0 0 16 16"><path d="M2 13.5h12M4 11V7M8 11V3.5M12 11V8.5"/></svg>Reports</a>
+    <a href="#"><svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/></svg>Settings</a>
+  </nav>
+  <div class="me"><span class="av">MO</span><div><b>Maya Okafor</b><span class="muted sm">Finance lead</span></div></div>
+</aside>
+
+<main>
+  <header>
+    <h1>Invoices</h1>
+    <button class="btn primary"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>New invoice</button>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Summary"></section>
+
+  <section class="panel">
+    <div class="toolbar" id="toolbar">
+      <div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div>
+      <span class="sp"></span>
+      <select class="field" id="client" aria-label="Filter by client"></select>
+      <label class="search"><svg class="i" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+        <input class="field" id="q" type="search" placeholder="Search invoice or client" autocomplete="off"></label>
+    </div>
+    <div class="bulk" id="bulk" role="region" aria-label="Bulk actions">
+      <b id="bulkN">0 selected</b>
+      <button class="btn" data-act="remind"><svg class="i" viewBox="0 0 16 16"><path d="M2 3.5h12v9H2zM2.5 4l5.5 4.5L13.5 4"/></svg>Send reminder</button>
+      <button class="btn" data-act="paid"><svg class="i" viewBox="0 0 16 16"><path d="m3 8.5 3 3 7-7"/></svg>Mark as paid</button>
+      <button class="btn" data-act="pdf"><svg class="i" viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download PDF</button>
+      <span class="sp"></span>
+      <button class="btn danger" data-act="delete"><svg class="i" viewBox="0 0 16 16"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4"/></svg>Delete</button>
+      <button class="btn" data-act="clear">Clear</button>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th class="chk"><input type="checkbox" id="all" aria-label="Select all on this page"></th>
+          <th data-k="no" style="width:128px"><button>Invoice<svg class="i ar" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></th>
+          <th data-k="client"><button>Client<svg class="i ar" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></th>
+          <th data-k="status" style="width:136px"><button>Status<svg class="i ar" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></th>
+          <th data-k="issued" style="width:136px"><button>Issued<svg class="i ar" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></th>
+          <th data-k="due" style="width:216px"><button>Due<svg class="i ar" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></th>
+          <th class="num" data-k="amount" style="width:136px"><button>Amount<svg class="i ar" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></th>
+          <th class="act"><span class="sr" style="position:absolute;left:-9999px">Actions</span></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty"><b>No invoices match</b>Try a different search or clear the filters.<br><button class="btn" id="reset">Clear filters</button></div>
+    </div>
+
+    <footer class="pg">
+      <span class="muted" id="range"></span>
+      <div class="pages" id="pages"></div>
+    </footer>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const TODAY = new Date(2026,11,8);
+const DAY = 864e5;
+const clients = ["Harbor & Vine Coffee","Northwind Logistics","Pelican Dental Group","Brightpath Tutoring","Alder Street Architects","Quill & Anchor Books","Meridian Fitness","Foxglove Florals","Kestrel Software","Lumen Optics","Redwood Veterinary","Tidewater Marine Supply","Copperleaf Catering","Summit Physical Therapy"];
+// seeded generator so the sample data is stable
+let seed = 7; const rnd = () => (seed = (seed*1664525+1013904223) % 4294967296) / 4294967296;
+const amounts = [[1200,3400],[480,1250],[2200,6800],[360,900],[4800,12400],[220,640],[900,2100],[150,480],[3200,9600],[640,1800],[780,2400],[1400,4200],[520,1500],[960,2700]];
+let invoices = [];
+for (let i = 0; i < 46; i++) {
+  const c = Math.floor(rnd()*clients.length);
+  const [lo,hi] = amounts[c];
+  const amt = Math.round((lo + rnd()*(hi-lo)) * 100 / 5) * 5; // cents, rounded to 0.05
+  const issued = new Date(TODAY - (2 + i*3 + Math.floor(rnd()*2)) * DAY);
+  const terms = [14,30,30,45][Math.floor(rnd()*4)];
+  const due = new Date(+issued + terms*DAY);
+  let status;
+  if (i < 3) status = "draft";
+  else if (rnd() < (i < 14 ? 0.3 : 0.85)) status = "paid";
+  else status = due < TODAY ? "overdue" : "pending";
+  if (status !== "paid" && due < TODAY) status = "overdue";
+  if (status === "pending" && due < TODAY) status = "overdue";
+  invoices.push({id:i, no:"INV-" + (2048 - i), client:clients[c], status, amount:amt, issued, due});
+}
+// guarantee a few overdue for a realistic ledger
+[19,24,31].forEach(i => { invoices[i].status = "overdue"; });
+
+const S = {status:"all", client:"all", q:"", sort:{k:"issued",dir:-1}, page:1, per:12, sel:new Set()};
+const $ = id => document.getElementById(id);
+const money = c => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(c/100);
+const dt = d => d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+const labels = {paid:"Paid",pending:"Pending",overdue:"Overdue",draft:"Draft"};
+const order = {overdue:0,pending:1,draft:2,paid:3};
+
+function stats(){
+  const sum = f => invoices.filter(f).reduce((a,b)=>a+b.amount,0);
+  const out = invoices.filter(v=>v.status==="overdue"||v.status==="pending");
+  const od = invoices.filter(v=>v.status==="overdue");
+  const paid30 = invoices.filter(v=>v.status==="paid" && v.issued > TODAY - 60*DAY);
+  const dr = invoices.filter(v=>v.status==="draft");
+  const items = [
+    [money(sum(v=>v.status==="overdue"||v.status==="pending")), `Outstanding across ${out.length} invoices`],
+    [money(sum(v=>v.status==="overdue")), `Overdue, ${od.length} invoices`],
+    [money(paid30.reduce((a,b)=>a+b.amount,0)), "Paid in the last 60 days"],
+    [dr.length + " drafts", money(sum(v=>v.status==="draft")) + " not yet sent"],
+  ];
+  $("stats").innerHTML = items.map(([v,l])=>`<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+}
+
+function filtered(){
+  const q = S.q.trim().toLowerCase();
+  return invoices.filter(v =>
+    (S.status==="all"||v.status===S.status) &&
+    (S.client==="all"||v.client===S.client) &&
+    (!q || v.no.toLowerCase().includes(q) || v.client.toLowerCase().includes(q)));
+}
+function sorted(list){
+  const {k,dir} = S.sort;
+  const key = {no:v=>v.id*-1, client:v=>v.client, status:v=>order[v.status], issued:v=>+v.issued, due:v=>+v.due, amount:v=>v.amount}[k];
+  return list.slice().sort((a,b)=>{const x=key(a),y=key(b);return (x<y?-1:x>y?1:0)*dir || a.id-b.id;});
+}
+
+function tabs(){
+  const base = invoices.filter(v=>(S.client==="all"||v.client===S.client) && (!S.q || v.no.toLowerCase().includes(S.q.trim().toLowerCase()) || v.client.toLowerCase().includes(S.q.trim().toLowerCase())));
+  const cnt = s => s==="all" ? base.length : base.filter(v=>v.status===s).length;
+  $("tabs").innerHTML = ["all","overdue","pending","paid","draft"].map(s =>
+    `<button class="tab" data-s="${s}" aria-pressed="${S.status===s}">${s==="all"?"All":labels[s]}<span class="n">${cnt(s)}</span></button>`).join("");
+}
+
+function render(){
+  const list = sorted(filtered());
+  const pages = Math.max(1, Math.ceil(list.length / S.per));
+  S.page = Math.min(S.page, pages);
+  const start = (S.page-1)*S.per, slice = list.slice(start, start+S.per);
+  tabs(); stats();
+
+  $("rows").innerHTML = slice.map(v => {
+    const late = v.status==="overdue" ? `<span class="late">${Math.round((TODAY-v.due)/DAY)} days late</span>` : "";
+    return `<tr class="${S.sel.has(v.id)?"sel":""}" data-id="${v.id}">
+      <td class="chk"><input type="checkbox" ${S.sel.has(v.id)?"checked":""} aria-label="Select ${v.no}"></td>
+      <td><a class="inv" href="#">${v.no}</a></td>
+      <td>${v.client}</td>
+      <td><span class="status st-${v.status}">${labels[v.status]}</span></td>
+      <td class="muted">${v.status==="draft"?"Not sent":dt(v.issued)}</td>
+      <td>${v.status==="draft"?"<span class=\"muted\">Set on send</span>":dt(v.due)+late}</td>
+      <td class="num">${money(v.amount)}</td>
+      <td class="act"><button class="kebab" aria-label="More actions for ${v.no}"><svg class="i" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r=".6"/><circle cx="8" cy="8" r=".6"/><circle cx="12.5" cy="8" r=".6"/></svg></button></td>
+    </tr>`;}).join("");
+
+  $("empty").style.display = list.length ? "none" : "block";
+  document.querySelector("table").style.display = list.length ? "" : "none";
+
+  document.querySelectorAll("th[data-k]").forEach(th => {
+    if (th.dataset.k===S.sort.k) th.setAttribute("aria-sort", S.sort.dir>0?"ascending":"descending"); else th.removeAttribute("aria-sort");
+  });
+
+  const ids = slice.map(v=>v.id), n = ids.filter(i=>S.sel.has(i)).length;
+  const all = $("all"); all.checked = n>0 && n===ids.length; all.indeterminate = n>0 && n<ids.length;
+  $("bulk").classList.toggle("on", S.sel.size>0);
+  $("toolbar").classList.toggle("off", S.sel.size>0);
+  $("bulkN").textContent = S.sel.size + " selected";
+
+  $("range").textContent = list.length ? `Showing ${start+1}–${start+slice.length} of ${list.length} invoices` : "0 invoices";
+  const nums = []; for (let p=1;p<=pages;p++) if (p===1||p===pages||Math.abs(p-S.page)<=1) nums.push(p); else if (nums[nums.length-1]!=="…") nums.push("…");
+  $("pages").innerHTML =
+    `<button class="pb" data-p="${S.page-1}" ${S.page===1?"disabled":""} aria-label="Previous page"><svg class="i" viewBox="0 0 16 16"><path d="m10 3-5 5 5 5"/></svg></button>` +
+    nums.map(p => p==="…" ? `<span class="muted">…</span>` : `<button class="pb" data-p="${p}" ${p===S.page?'aria-current="page"':""}>${p}</button>`).join("") +
+    `<button class="pb" data-p="${S.page+1}" ${S.page===pages?"disabled":""} aria-label="Next page"><svg class="i" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>`;
+}
+
+let tt; function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400);}
+
+$("client").innerHTML = `<option value="all">All clients</option>` + clients.slice().sort().map(c=>`<option>${c}</option>`).join("");
+$("client").onchange = e => {S.client=e.target.value;S.page=1;render();};
+$("q").oninput = e => {S.q=e.target.value;S.page=1;render();};
+$("tabs").onclick = e => {const b=e.target.closest(".tab"); if(!b)return; S.status=b.dataset.s;S.page=1;render();};
+$("pages").onclick = e => {const b=e.target.closest(".pb"); if(!b||b.disabled)return; S.page=+b.dataset.p;render();};
+$("reset").onclick = () => {S.status="all";S.client="all";S.q="";$("q").value="";$("client").value="all";S.page=1;render();};
+document.querySelector("thead").onclick = e => {
+  const th = e.target.closest("th[data-k]"); if(!th||e.target.closest("input"))return;
+  const k = th.dataset.k;
+  S.sort = S.sort.k===k ? {k,dir:-S.sort.dir} : {k,dir:(k==="client"||k==="no"||k==="status")?1:-1};
+  render();
+};
+$("all").onchange = e => {
+  const ids = [...document.querySelectorAll("#rows tr")].map(r=>+r.dataset.id);
+  ids.forEach(i => e.target.checked ? S.sel.add(i) : S.sel.delete(i)); render();
+};
+$("rows").onchange = e => {
+  if (e.target.type!=="checkbox") return;
+  const id = +e.target.closest("tr").dataset.id;
+  e.target.checked ? S.sel.add(id) : S.sel.delete(id); render();
+};
+$("rows").onclick = e => { if (e.target.closest("a.inv")) e.preventDefault(); };
+$("bulk").onclick = e => {
+  const b = e.target.closest("[data-act]"); if(!b)return;
+  const ids = [...S.sel], n = ids.length, s = n===1?"invoice":"invoices", a = b.dataset.act;
+  if (a==="clear") { S.sel.clear(); render(); return; }
+  if (a==="remind") { toast(`Reminder sent for ${n} ${s}`); }
+  if (a==="pdf") { toast(`Preparing ${n} PDF${n===1?"":"s"}`); }
+  if (a==="paid") { invoices.forEach(v=>{ if(S.sel.has(v.id)&&v.status!=="draft") v.status="paid"; }); toast(`Marked ${n} ${s} as paid`); }
+  if (a==="delete") { invoices = invoices.filter(v=>!S.sel.has(v.id)); toast(`Deleted ${n} ${s}`); }
+  if (a==="paid"||a==="delete"||a==="remind") S.sel.clear();
+  render();
+};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+1-pricing|1280x800|a pricing page for "Ledgerly", invoicing software for freelancers: three plans, a monthly/yearly toggle, a feature comparison and an FAQ.
+2-settings|1280x800|the account settings page for "Huddle", a team chat app: profile details, notification preferences, connected apps, and a danger zone to delete the account.
+3-tracking|390x844|the order tracking screen for "Forkful", a food delivery app, on a phone: order status steps, courier details with a call button, an estimated arrival time, and the order summary.
+4-invoices|1440x900|an admin page listing invoices for "Ledgerly": a searchable, filterable table with status, amount, client and due date, bulk actions, and pagination.
+5-landing|1280x800|the marketing landing page for "Murmur", an AI note-taking app that records and summarises meetings: hero, features, how it works, testimonials, and a sign-up call to action. The page scrolls.

@@ -21,6 +21,10 @@ Only invent a value when the system has none, and say that you did.
 
 ## 1. Foundations
 
+These rules cap how many things you use, not how much character you get.
+Spend the personality on one deliberate thing: a display face, the accent
+colour, an illustration or a product shot. Everything around it stays quiet.
+
 ### Colour earns its place
 - Build the screen in greyscale first. Add colour only where it carries meaning:
   the primary action, status (success, warning, danger), selection, links.
@@ -30,7 +34,8 @@ Only invent a value when the system has none, and say that you did.
 - Check contrast: body text 4.5:1, large text and icons 3:1.
 
 ### Typography: one font, two sizes, two tints
-- One typeface. A second only for code (monospace).
+- One typeface for UI. A marketing page may add one display face for headlines,
+  chosen on purpose. A second UI face only for code (monospace).
 - Most screens need 2 sizes: body and heading. Add a third only for a page title.
 - Make hierarchy with weight and tint before you reach for size.
 - Body 15–18px, line height ~1.5. Headings tighter (~1.2).
@@ -99,6 +104,9 @@ Each of these is a tell. Fix every one you find:
 - Purple-to-blue gradients, glows and glassmorphism with no reason to be there.
 - Emoji used as icons, or an icon on every heading.
 - A second accent colour that only exists to make badges pop.
+- The default look of the moment, picked because nothing else was. Right now
+  that is a cream background, a Fraunces serif headline and one terracotta or
+  forest-green accent.
 - Every element in its own card; cards inside cards.
 - Five font sizes and three greys on one screen.
 - Random spacing (13px, 18px, 22px) instead of a scale.

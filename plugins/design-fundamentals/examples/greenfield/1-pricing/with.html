@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly Pricing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafaf8; --surface:#ffffff; --line:#e6e5e0; --text:#1a1d1b; --muted:#666b67;
+  --accent:#0f5c4a; --accent-hover:#0b4a3b; --accent-tint:#e6f1ed; --on-accent:#ffffff;
+  --r1:8px; --r2:12px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121412; --surface:#1a1d1b; --line:#2c302d; --text:#eef0ee; --muted:#9aa09b;
+    --accent:#4fb89c; --accent-hover:#6cc9b0; --accent-tint:#1d2e29; --on-accent:#0c1512;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121412; --surface:#1a1d1b; --line:#2c302d; --text:#eef0ee; --muted:#9aa09b;
+  --accent:#4fb89c; --accent-hover:#6cc9b0; --accent-tint:#1d2e29; --on-accent:#0c1512;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+nav{height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:18px}
+.logo i{width:24px;height:24px;border-radius:var(--r1);background:var(--accent);display:grid;place-items:center}
+.logo svg{width:16px;height:16px}
+.links{display:flex;align-items:center;gap:24px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:var(--r1);font-weight:500;border:1px solid var(--line);background:var(--surface);transition:background .12s,border-color .12s}
+.btn:hover{border-color:var(--muted)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+
+header.hero{text-align:center;padding:24px 0 24px}
+h1{font-size:40px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin-top:8px;font-size:16px}
+
+.toggle{display:inline-flex;margin-top:24px;padding:4px;border:1px solid var(--line);border-radius:var(--r1);background:var(--surface)}
+.toggle button{border:0;background:none;height:32px;padding:0 16px;border-radius:4px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:8px}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.toggle .save{font-size:12px;font-weight:500;color:var(--accent)}
+.toggle button[aria-pressed="true"] .save{color:var(--on-accent)}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:24px;display:flex;flex-direction:column}
+.plan.featured{border:2px solid var(--accent);padding:23px}
+.plan-head{display:flex;justify-content:space-between;align-items:center}
+.plan h2{font-size:18px;font-weight:600}
+.tag{font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-tint);padding:4px 8px;border-radius:var(--r1)}
+.plan .desc{color:var(--muted);margin-top:4px;min-height:44px}
+.price{margin-top:16px;display:flex;align-items:baseline;gap:4px}
+.price b{font-size:40px;line-height:1.2;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.price span{color:var(--muted)}
+.billed{color:var(--muted);font-size:13px;height:20px;margin-top:4px}
+.plan .btn{margin-top:16px;width:100%}
+ul.feat{list-style:none;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px}
+ul.feat li{display:flex;gap:8px;align-items:flex-start}
+.ck{flex:none;width:16px;height:16px;margin-top:4px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+section{padding-top:64px}
+h3{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--muted);margin-top:4px}
+
+.tbl{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 24px;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-weight:600;position:sticky;top:0;background:var(--surface)}
+thead th:not(:first-child),td:not(:first-child){text-align:center;width:18%}
+th:first-child{width:46%}
+td:first-child{color:var(--text)}
+tr.grp td{background:var(--bg);font-size:13px;font-weight:600;color:var(--muted);padding:8px 24px}
+td .ck{margin:0 auto;display:block}
+td.no{color:var(--muted)}
+td:not(:first-child){font-variant-numeric:tabular-nums}
+
+.faq{margin-top:24px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-weight:500;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;transition:transform .15s}
+details[open] summary svg{transform:rotate(45deg)}
+summary:hover{color:var(--accent)}
+details p{color:var(--muted);padding:0 40px 16px 0;max-width:720px}
+
+.cta{margin-top:64px;padding:32px;border-radius:var(--r2);background:var(--accent);color:var(--on-accent);display:flex;justify-content:space-between;align-items:center;gap:24px}
+.cta h3{font-size:24px}
+.cta p{opacity:.85;margin-top:4px}
+.cta .btn{background:var(--on-accent);color:var(--accent);border-color:var(--on-accent);flex:none}
+footer{padding:32px 0 48px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+
+@media (max-width:860px){
+  .plans{grid-template-columns:1fr}
+  .links a:not(.btn){display:none}
+  h1{font-size:32px}
+  th,td{padding:12px 8px}
+  th:first-child{width:40%}
+  .cta{flex-direction:column;align-items:flex-start}
+  details p{padding-right:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><i><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i>Ledgerly</a>
+    <div class="links"><a href="#compare">Compare</a><a href="#faq">FAQ</a><a href="#">Sign in</a><a class="btn" href="#">Start free trial</a></div>
+  </nav>
+
+  <header class="hero">
+    <h1>Send invoices, get paid sooner</h1>
+    <p>Simple pricing for freelancers. 14-day free trial on every plan, no card needed.</p>
+    <div class="toggle" role="group" aria-label="Billing period">
+      <button id="bm" aria-pressed="false">Monthly</button>
+      <button id="by" aria-pressed="true">Yearly <span class="save">Save 20%</span></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="plans">
+      <article class="plan">
+        <div class="plan-head"><h2>Starter</h2></div>
+        <p class="desc">For side projects and a handful of clients.</p>
+        <div class="price"><b data-m="9" data-y="7">7</b><span>/ month</span></div>
+        <div class="billed" data-m="Billed monthly" data-y="Billed $84 yearly">Billed $84 yearly</div>
+        <a class="btn" href="#">Start free trial</a>
+        <ul class="feat">
+          <li><svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Up to 5 active clients</li>
+          <li><svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Unlimited invoices and estimates</li>
+          <li><svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Card and bank transfer payments</li>
+          <li><svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Email support</li>
+        </ul>
+      </article>
+
+      <article class="plan featured">
+        <div class="plan-head"><h2>Pro</h2><span class="tag">Most popular</span></div>
+        <p class="desc">For full-time freelancers who bill every week.</p>
+        <div class="price"><b data-m="19" data-y="15">15</b><span>/ month</span></div>
+        <div class="billed" data-m="Billed monthly" data-y="Billed $180 yearly">Billed $180 yearly</div>
+        <a class="btn primary" href="#">Start free trial</a>
+        <ul class="feat">
+          <li><svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Unlimited clients</li>
+          <li><svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Recurring invoices and retainers</li>
+          <li><svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Automatic late-payment reminders</li>
+          <li><svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Time tracking and expenses</li>
+        </ul>
+      </article>
+
+      <article class="plan">
+        <div class="plan-head"><h2>Studio</h2></div>
+        <p class="desc">For small studios with a partner or bookkeeper.</p>
+        <div class="price"><b data-m="39" data-y="31">31</b><span>/ month</span></div>
+        <div class="billed" data-m="Billed monthly" data-y="Billed $372 yearly">Billed $372 yearly</div>
+        <a class="btn" href="#">Start free trial</a>
+        <ul class="feat">
+          <li><svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Everything in Pro</li>
+          <li><svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Up to 5 team members</li>
+          <li><svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Multi-currency and tax reports</li>
+          <li><svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Priority support</li>
+        </ul>
+      </article>
+    </div>
+
+    <section id="compare">
+      <h3>Compare plans</h3>
+      <p class="sub">Every plan includes the basics. Pick the one that matches how you work.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Starter</th><th scope="col">Pro</th><th scope="col">Studio</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="4">Invoicing</td></tr>
+            <tr><td>Active clients</td><td>5</td><td>Unlimited</td><td>Unlimited</td></tr>
+            <tr><td>Invoices and estimates</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+            <tr><td>Custom branding and invoice templates</td><td class="no">Basic</td><td>Full</td><td>Full</td></tr>
+            <tr><td>Recurring invoices</td><td class="no">&ndash;</td><td><svg class="ck" viewBox="0 0 16 16" aria-label="Included"><path d="M3 8.5l3.2 3L13 4.5"/></svg></td><td><svg class="ck" viewBox="0 0 16 16" aria-label="Included"><path d="M3 8.5l3.2 3L13 4.5"/></svg></td></tr>
+            <tr class="grp"><td colspan="4">Getting paid</td></tr>
+            <tr><td>Card and bank transfer payments</td><td><svg class="ck" viewBox="0 0 16 16" aria-label="Included"><path d="M3 8.5l3.2 3L13 4.5"/></svg></td><td><svg class="ck" viewBox="0 0 16 16" aria-label="Included"><path d="M3 8.5l3.2 3L13 4.5"/></svg></td><td><svg class="ck" viewBox="0 0 16 16" aria-label="Included"><path d="M3 8.5l3.2 3L13 4.5"/></svg></td></tr>
+            <tr><td>Automatic late-payment reminders</td><td class="no">&ndash;</td><td><svg class="ck" viewBox="0 0 16 16" aria-label="Included"><path d="M3 8.5l3.2 3L13 4.5"/></svg></td><td><svg class="ck" viewBox="0 0 16 16" aria-label="Included"><path d="M3 8.5l3.2 3L13 4.5"/></svg></td></tr>
+            <tr><td>Payment processing fee</td><td>2.9% + 30c</td><td>2.7% + 30c</td><td>2.4% + 30c</td></tr>
+            <tr class="grp"><td colspan="4">Work and reporting</td></tr>
+            <tr><td>Time tracking and expenses</td><td class="no">&ndash;</td><td><svg class="ck" viewBox="0 0 16 16" aria-label="Included"><path d="M3 8.5l3.2 3L13 4.5"/></svg></td><td><svg class="ck" viewBox="0 0 16 16" aria-label="Included"><path d="M3 8.5l3.2 3L13 4.5"/></svg></td></tr>
+            <tr><td>Multi-currency invoicing</td><td class="no">&ndash;</td><td class="no">&ndash;</td><td><svg class="ck" viewBox="0 0 16 16" aria-label="Included"><path d="M3 8.5l3.2 3L13 4.5"/></svg></td></tr>
+            <tr><td>Tax and profit reports</td><td class="no">&ndash;</td><td>Quarterly</td><td>Live, exportable</td></tr>
+            <tr><td>Team members</td><td>1</td><td>1</td><td>5</td></tr>
+            <tr><td>Support</td><td>Email</td><td>Email, 1 business day</td><td>Priority, 4 hours</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h3>Questions, answered</h3>
+      <div class="faq">
+        <details open><summary>Do I need a credit card to start the trial?<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></summary><p>No. You get 14 days of Pro features with no card on file. When the trial ends you can pick a plan, or your account moves to read-only so you can still download your invoices.</p></details>
+        <details><summary>Can I switch plans or cancel at any time?<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></summary><p>Yes. Upgrades apply immediately and we prorate the difference. Downgrades and cancellations take effect at the end of your billing period, and you keep access until then.</p></details>
+        <details><summary>How does yearly billing work?<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></summary><p>You pay for 12 months upfront and save 20% compared with monthly. If you cancel within 30 days of a yearly payment, we refund it in full.</p></details>
+        <details><summary>What are the payment processing fees?<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></summary><p>Ledgerly does not add a markup. The fee shown in the comparison goes to our payment partner for each card or bank payment your client makes. Paying by manual bank transfer outside Ledgerly is free.</p></details>
+        <details><summary>Can I import clients and invoices from another tool?<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></summary><p>Yes. Upload a CSV, or connect FreshBooks, Wave or QuickBooks and we bring over clients, open invoices and payment history in a few minutes.</p></details>
+        <details><summary>Is my financial data secure?<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></summary><p>Data is encrypted in transit and at rest, and we never store full card numbers. You can export everything as CSV or PDF whenever you like.</p></details>
+      </div>
+    </section>
+
+    <div class="cta">
+      <div><h3>Your next invoice takes two minutes</h3><p>Start your 14-day trial and send your first invoice today.</p></div>
+      <a class="btn" href="#">Start free trial</a>
+    </div>
+  </main>
+
+  <footer><span>&copy; 2026 Ledgerly, Inc.</span><span>Terms &nbsp;&middot;&nbsp; Privacy &nbsp;&middot;&nbsp; Contact</span></footer>
+</div>
+<script>
+(function(){
+  var bm=document.getElementById('bm'),by=document.getElementById('by');
+  function set(y){
+    bm.setAttribute('aria-pressed',!y);by.setAttribute('aria-pressed',y);
+    document.querySelectorAll('[data-m]').forEach(function(el){
+      el.textContent=el.getAttribute(y?'data-y':'data-m');
+    });
+    document.querySelectorAll('.price b').forEach(function(el){el.textContent='$'+el.textContent.replace('$','')});
+  }
+  bm.onclick=function(){set(false)};by.onclick=function(){set(true)};
+  set(true);
+})();
+</script>
+</body>
+</html>

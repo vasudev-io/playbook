@@ -34,34 +34,53 @@ It triggers on its own when you build or review UI. You can also ask:
 
 ## Does it help?
 
-Same brief, same model (Sonnet), fresh context, once without the skill and once
-with it: *the home dashboard for Tally, a habit tracker, at 1280×800*.
+Six greenfield briefs, each built twice by the same model (Sonnet) with fresh
+context and the same tools: once without the skill, once with it. Every page is
+measured in the browser from computed styles, not from its CSS source.
 
-| without | with |
+| brief | font sizes | typefaces | corner radii | spacing off the 4px scale | emoji or glyphs as icons |
+| --- | --- | --- | --- | --- | --- |
+| habit dashboard | 7 → 5 | 2 → 1 | 6 → 3 | 7 → 0 | 🔥 → none |
+| pricing page | 11 → 7 | 2 → 1 | 7 → 3 | 11 → 1 | none → none |
+| account settings | 8 → 3 | 1 → 1 | 4 → 3 | 9 → 0 | none → none |
+| order tracking (phone) | 8 → 4 | 2 → 1 | 6 → 3 | 9 → 1 | 💬 ★ → none |
+| invoice table | 9 → 3 | 2 → 1 | 7 → 3 | 11 → 0 | none → none |
+| landing page | 18 → 3 | 2 → 1 | 8 → 3 | 12 → 1 | 🌍 🎙 🔒 ✦ → none |
+
+Each cell is *without → with*. Radii include 50% circles for avatars.
+
+| | without the skill (left) and with it (right) |
 | --- | --- |
-| ![without the skill](examples/tally-without.png) | ![with the skill](examples/tally-with.png) |
+| habit dashboard | ![](examples/tally-without.png) ![](examples/tally-with.png) |
+| pricing | ![](examples/greenfield/1-pricing.webp) |
+| settings | ![](examples/greenfield/2-settings.webp) |
+| order tracking | ![](examples/greenfield/3-tracking.webp) |
+| invoices | ![](examples/greenfield/4-invoices.webp) |
+| landing | ![](examples/greenfield/5-landing.webp) |
 
-| | without | with |
-| --- | --- | --- |
-| hex colours in the CSS | 20 | 12, all behind tokens |
-| accent colours | 2 (green + orange) | 1 |
-| typefaces | 2 (Fraunces + Inter) | 1 |
-| corner radii | 5 (6, 8, 10, 14, 99) | 2 (8, 12) |
-| spacing values off the 4px scale | 7 (2, 5, 6, 9, 10, 14, 18) | 0 |
-| emoji used as icons | 7 🔥 | 0 |
+**What it fixes.** Every run with the skill used one typeface, two or three
+radii and the spacing scale, with colour and space behind tokens and no emoji
+as icons. Product screens (settings, tracking, invoices) come out clearly
+tidier, and the invoice table goes from 53 raw hex values to 14.
 
-Honest read: without the skill the page is already decent and has more
-personality. What the skill buys is a system. One accent, tokens for colour,
-space and radius, no emoji icons, nothing off the scale. That is the part that
-holds up once a second screen, a second person or a second agent touches the
-code.
+**What it costs.** Without the skill the pages have more character, especially
+the landing page and the pricing hero. The skill made them calmer and also
+blander. Two rule changes came out of this:
 
-It also showed two gaps, now fixed in the skill: the run with the skill still
-used five font sizes, and it reviewed its code without rendering it (the page
-ran 5px past the viewport). The review pass now says to render it, look at it,
-and count sizes, accents and radii against a budget.
+- Four of the six runs without the skill reached for the same look: cream
+  background, Fraunces serif headline, terracotta or green accent. It is the
+  new purple gradient, so it is now on the vibecoded checklist.
+- The one-typeface rule flattened marketing pages. The skill now allows one
+  deliberate display face there, and says to spend personality on one thing
+  instead of none.
 
-Both pages are in [`examples/tally/`](examples/tally/).
+The first run also showed the skill never rendered its own page and still used
+five font sizes, which added the "look at it, then count" step to the review
+pass.
+
+Briefs, all twelve pages and the measuring script are in
+[`examples/`](examples/). Re-run with `node examples/greenfield/measure.mjs`
+from that folder.
 
 ## License
 
