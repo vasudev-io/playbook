@@ -3,12 +3,13 @@
 Claude Code plugin marketplace + workflows hub by Vasudev Menon. Install via:
 
   /plugin marketplace add vasudev-io/playbook
-  /plugin install design-research-kit@playbook
+  /plugin install everything@playbook
 
 For full agent install instructions, see [AGENTS.md](./AGENTS.md).
 
 ## Plugins
 
+- [everything](./plugins/everything/README.md): metapackage that installs every plugin below in one go.
 - [publish-research](./plugins/publish-research/README.md): publishes a local research folder (report.html) to a user's GitHub Pages site.
 - [branch-audit](./plugins/branch-audit/README.md): staff-engineer audit of the current branch vs `main`. Parallel subagents per concern (regressions/races, repo conventions, dead code, edge cases) + critic pass to drop false positives. Read-only.
 - [design-fundamentals](./plugins/design-fundamentals/README.md): design basics for building or reviewing UI without a designer. Colour, type, spacing, icons, components, squint test, vibecoded-app checklist, starter design lint rules.

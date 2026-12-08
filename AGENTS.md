@@ -6,6 +6,7 @@ You are an AI coding agent installing Vasudev's `playbook` marketplace for the u
 
 A Claude Code plugin marketplace + workflows hub. Plugins that live here:
 
+- `everything` — metapackage that installs every plugin below in one go.
 - `publish-research` — publishes a local research folder to the user's GitHub Pages.
 - `branch-audit` — staff-engineer audit of the current branch vs `main`: parallel subagents per concern + critic pass.
 - `design-fundamentals` — design basics for building or reviewing UI: foundations, squint test, vibecoded-app checklist, starter design lint rules.
@@ -69,6 +70,15 @@ Then ask them for `github_user` and `publish_repo` (Claude Code will prompt). Th
 ```
 
 No configuration required. Invoke with `/audit`, or natural-language triggers like "review my branch", "pre-flight check", "audit this branch". Runs read-only against `origin/main` (triple-dot diff from merge-base). Do NOT push, commit, or modify refs as part of running this skill — the skill itself enforces read-only.
+
+## If the user wants everything
+
+```
+/plugin marketplace add vasudev-io/playbook
+/plugin install everything@playbook
+```
+
+Claude Code prompts for `publish-research`'s settings (github_user, publish_repo, display_name). Pass the user's answers through; do NOT invent values. For the design research workflow, then follow steps 5 to 8 of the install instructions above.
 
 ## If the user wants design fundamentals
 

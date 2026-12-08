@@ -8,6 +8,14 @@
   },
   "plugins": [
     {
+      "name": "everything",
+      "description": "Installs every plugin in the playbook in one go: design fundamentals, motion craft, branch audit and the design research kit.",
+      "source": "./plugins/everything",
+      "category": "productivity",
+      "author": { "name": "Vasudev Menon", "url": "https://github.com/vasudev-io" },
+      "homepage": "https://github.com/vasudev-io/playbook/tree/main/plugins/everything"
+    },
+    {
       "name": "publish-research",
       "description": "Publish a local research folder (with report.html) to your own GitHub Pages site. Auto-generates a landing index and per-session pages.",
       "source": "./plugins/publish-research",

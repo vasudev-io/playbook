@@ -2,10 +2,18 @@
 
 My hub of Claude Code skills, plugins, and guides. Public so others can install the bits they like.
 
-## One-command install (Claude Code)
+## Install everything (Claude Code)
 
 ```
 /plugin marketplace add vasudev-io/playbook
+/plugin install everything@playbook
+```
+
+That installs every plugin below in one go: `design-fundamentals`, `motion-craft`, `branch-audit` and the design research kit. It asks for your GitHub username for `publish-research`; the rest needs no setup. Or install any one of them on its own.
+
+## Just the design research workflow
+
+```
 /plugin install design-research-kit@playbook
 ```
 
@@ -55,8 +63,9 @@ The basics that make UI stop looking off: colour earns its place, one font with 
 .
 ├── AGENTS.md                 ← imperative install script for AI agents
 ├── .claude-plugin/
-│   └── marketplace.json      ← marketplace manifest (6 plugins)
+│   └── marketplace.json      ← marketplace manifest (7 plugins)
 ├── plugins/
+│   ├── everything/           ← metapackage: installs every plugin
 │   ├── publish-research/     ← my publish skill (standalone-usable)
 │   ├── branch-audit/         ← staff-engineer branch audit (standalone-usable)
 │   ├── design-fundamentals/  ← design basics + review checklist + lint rules
